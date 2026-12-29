@@ -1,0 +1,72 @@
+/* Classless: everything below targets plain HTML elements. */
+
+/* Colors: all derived from --primary. Set it with `color` in content/_index.md
+   or on a page; the value here is only a fallback.
+   Each role keeps the primary's hue (h) and some of its colorfulness (c), but
+   sets its own lightness, so text stays readable whatever the primary is.
+   light-dark(light value, dark value) follows the system setting. */
+:root {
+  color-scheme: light dark;
+  --primary: goldenrod;
+
+  /* Neutrals: greys with a hint of the primary */
+  --bg: light-dark(oklch(from var(--primary) .985 min(c, .008) h), oklch(from var(--primary) .2 min(c, .012) h));
+  --fg: light-dark(oklch(from var(--primary) .25 min(c, .02) h), oklch(from var(--primary) .91 min(c, .012) h));
+  --muted: light-dark(oklch(from var(--primary) .5 min(c, .03) h), oklch(from var(--primary) .72 min(c, .03) h));
+  --line: light-dark(oklch(from var(--primary) .85 min(c, .03) h), oklch(from var(--primary) .4 min(c, .03) h));
+
+  /* Links: the primary. Hover and focus: its complement, across the wheel */
+  --accent: light-dark(oklch(from var(--primary) .48 min(c, .15) h), oklch(from var(--primary) .78 min(c, .12) h));
+  --complement: light-dark(oklch(from var(--primary) .48 min(c, .15) calc(h + 180)), oklch(from var(--primary) .78 min(c, .12) calc(h + 180)));
+
+  /* Visited links: the primary, faded */
+  --visited: light-dark(oklch(from var(--primary) .48 calc(min(c, .15) * .35) h), oklch(from var(--primary) .74 calc(min(c, .12) * .35) h));
+
+  /* Size of post titles: smaller on phones */
+  --title: clamp(1.25rem, 1rem + 2.5vw, 1.75rem);
+}
+
+html {
+  background: var(--bg);
+  color: var(--fg);
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%; /* no surprise zoom on rotated phones */
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0 auto;
+  max-width: 45em; /* about 91 characters per line in Verdana */
+  padding: 1em;
+  font-family: Verdana, "Trebuchet MS", Tahoma, Arial, sans-serif;
+  overflow-wrap: break-word;
+}
+
+/* Breadcrumb. On top-level pages its last crumb is the h1. */
+body > header { font-size: 1.4em; font-weight: bold; text-transform: lowercase; margin-bottom: .67em; }
+body > header h1 { display: inline; font-size: inherit; }
+body > header a:not(:hover) { text-decoration: none; }
+
+h1, h2, h3 { line-height: 1.3; }
+h1 { font-size: var(--title); }
+h2 { font-size: 1.4em; }
+h3 { font-size: 1.2em; }
+
+a { color: var(--accent); text-underline-offset: .18em; }
+main a:visited { color: var(--visited); }
+a:hover, main a:visited:hover { color: var(--complement); }
+:focus-visible { outline: 2px solid var(--complement); outline-offset: 3px; }
+li::marker { color: var(--accent); }
+time, footer { color: var(--muted); }
+hr { border: 0; border-top: 1px solid; }
+img, video { max-width: 100%; height: auto; }
+blockquote { margin-inline: 0; padding-inline-start: 1em; border-inline-start: 3px solid; }
+pre { overflow-x: auto; padding: 1em; border: 1px solid; }
+table { display: block; overflow-x: auto; border-collapse: collapse; } /* wide tables scroll, not the page */
+th, td { padding: .4em .75em; border: 1px solid; text-align: start; }
+hr, blockquote, pre, th, td { border-color: var(--line); } /* separate, so old browsers still draw the lines */
+
+/* Post list: any list whose items start with a date */
+ul:has(> li > time:first-child) { list-style: none; padding: 0; }
+li:has(> time:first-child) { display: flex; gap: 1em; }
+li > time:first-child { flex: none; }

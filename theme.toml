@@ -1,0 +1,13 @@
+name = "Tint"
+description = "A small, classless Hugo theme whose colors all come from one primary color."
+license = "MIT"
+licenselink = "https://github.com/yourusername/hugo-theme-tint/blob/main/LICENSE"
+homepage = "https://github.com/yourusername/hugo-theme-tint"
+demosite = "https://dimwell.net"
+tags = ["minimal", "blog", "personal", "classless", "dark-mode", "no-js"]
+features = ["rss", "dark-mode", "open-graph"]
+min_version = "0.158.0"
+
+[author]
+  name = "Chris Brightwell"
+  homepage = "https://dimwell.net"

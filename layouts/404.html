@@ -1,0 +1,3 @@
+{{ define "main" }}
+    <p>There's nothing at this address. Try the <a href="{{ site.Home.RelPermalink }}">home page</a>{{ with site.GetPage "/blog" }} or the <a href="{{ .RelPermalink }}">{{ .LinkTitle | lower }}</a>{{ end }}.</p>
+{{- end }}

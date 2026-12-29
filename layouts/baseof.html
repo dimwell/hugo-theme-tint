@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+{{- /* A post is a page inside a section. */}}
+{{- $post := and .IsPage .Section }}
+{{- /* `color` in front matter overrides --primary from style.css. */}}
+{{- if and (isset .Params "color") (not .Params.color) }}
+  {{- warnf "%s: color is empty. Hex colors need quotes: color: \"#1f6f5c\"" .Path }}
+{{- end }}
+<html lang="{{ site.Language.Locale | default "en" }}"{{ with .Params.color | default site.Home.Params.color }} style="{{ printf "--primary: %s" . | safeCSS }}"{{ end }}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if not .IsHome }}{{ .Title }} / {{ end }}{{ site.Title }}</title>
+  {{- if ne .Kind "404" }}{{ partial "meta.html" . }}{{ end }}
+  <link rel="stylesheet" href="{{ "style.css" | relURL }}">
+  {{- /* Icons: linked only if the site has them in static/. */}}
+  {{ if fileExists "static/favicon.png" }}<link rel="icon" type="image/png" href="{{ "favicon.png" | relURL }}">{{ end }}
+  {{ if fileExists "static/favicon.svg" }}<link rel="icon" type="image/svg+xml" sizes="any" href="{{ "favicon.svg" | relURL }}">{{ end }}
+  {{ if fileExists "static/apple-touch-icon.png" }}<link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">{{ end }}
+  {{- with site.GetPage "/blog" }}{{ with .OutputFormats.Get "rss" }}
+  <link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ .Permalink }}">
+  {{- end }}{{ end }}
+</head>
+<body>
+  <header>
+    {{- /* Breadcrumb: a link per ancestor, then this page's title. Posts stop
+           at their section; their title is the h1 of the article. */}}
+    {{- if .IsHome }}
+    <h1>{{ site.Title }}</h1>
+    {{- else }}
+    <nav aria-label="Breadcrumb">
+      <a href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
+      {{- range .Ancestors.Reverse }}{{ if not .IsHome }}
+      / <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+      {{- end }}{{ end }}
+      {{- if not $post }}
+      / <h1>{{ .Title }}</h1>
+      {{- end }}
+    </nav>
+    {{- end }}
+    <hr>
+  </header>
+  <main>
+    {{- block "main" . }}{{ end }}
+  </main>
+  <footer>
+    <hr>
+    {{- /* Posts show when they were published, and "last updated" only if that
+           was on a later day. */}}
+    {{- $updated := cond .Lastmod.IsZero "" (.Lastmod.Format "2006-01-02") }}
+    {{- $published := "" }}
+    {{- if and $post (not .Date.IsZero) }}
+      {{- $published = .Date.Format "2006-01-02" }}
+    {{- end }}
+    {{- if and $published (lt $updated $published) }}
+      {{- warnf "%s: updated (%s) is earlier than published (%s), so it is not shown" .Path $updated $published }}
+    {{- end }}
+    {{- if and (or $published $updated) (not .IsHome) }}
+    <p><em>
+      {{- with $published }}published: <time datetime="{{ . }}">{{ . }}</time>{{ end }}
+      {{- if gt $updated $published }}
+        {{- if $published }}<br>{{ end }}last updated: <time datetime="{{ $updated }}">{{ $updated }}</time>
+      {{- end -}}
+    </em></p>
+    {{- end }}
+    {{- if $post }}
+    <p><a href="{{ .Parent.RelPermalink }}">&larr; Back to {{ .Parent.LinkTitle }}</a></p>
+    {{- end }}
+  </footer>
+</body>
+</html>

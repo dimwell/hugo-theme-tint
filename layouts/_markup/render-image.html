@@ -1,0 +1,13 @@
+{{- /* Images stored beside a page: shrink to 1200px wide at most, and set
+       width/height so the page does not jump while they load. */ -}}
+{{- $src := .Destination -}}
+{{- $size := "" -}}
+{{- with .Page.Resources.Get .Destination -}}
+  {{- $img := . -}}
+  {{- if in (slice "jpeg" "png" "webp" "gif") .MediaType.SubType -}}
+    {{- if and (gt .Width 1200) (ne .MediaType.SubType "gif") }}{{ $img = .Resize "1200x" }}{{ end -}}
+    {{- $size = printf ` width="%d" height="%d"` $img.Width $img.Height -}}
+  {{- end -}}
+  {{- $src = $img.RelPermalink -}}
+{{- end -}}
+<img src="{{ $src | safeURL }}" alt="{{ .Text }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ $size | safeHTMLAttr }}>
