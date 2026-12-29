@@ -22,19 +22,17 @@
 </head>
 <body>
   <header>
-    {{- /* Breadcrumb: a link per ancestor, then this page's title. Posts stop
-           at their section; their title is the h1 of the article. */}}
+    {{- /* Breadcrumb: a link per ancestor, then this page's title. It is not
+           a heading: pages write their own h1 in their text. */}}
     {{- if .IsHome }}
-    <h1>{{ site.Title }}</h1>
+    <span>{{ site.Title }}</span>
     {{- else }}
     <nav aria-label="Breadcrumb">
       <a href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
       {{- range .Ancestors.Reverse }}{{ if not .IsHome }}
       / <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
       {{- end }}{{ end }}
-      {{- if not $post }}
-      / <h1>{{ .Title }}</h1>
-      {{- end }}
+      / <span aria-current="page">{{ .Title }}</span>
     </nav>
     {{- end }}
     <hr>

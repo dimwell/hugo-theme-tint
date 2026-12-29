@@ -42,9 +42,8 @@ body {
   overflow-wrap: break-word;
 }
 
-/* Breadcrumb. On top-level pages its last crumb is the h1. */
+/* Breadcrumb */
 body > header { font-size: 1.4em; font-weight: bold; text-transform: lowercase; margin-bottom: .67em; }
-body > header h1 { display: inline; font-size: inherit; }
 body > header a:not(:hover) { text-decoration: none; }
 
 h1, h2, h3 { line-height: 1.3; }
