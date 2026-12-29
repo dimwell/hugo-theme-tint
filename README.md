@@ -15,7 +15,7 @@ In use at [dimwell.net](https://dimwell.net).
 Requires Hugo 0.158.0 or later.
 
 ```bash
-git submodule add https://github.com/yourusername/hugo-theme-tint.git themes/tint
+git submodule add https://github.com/dimwell/hugo-theme-tint.git themes/tint
 ```
 
 Then put this in your site's `hugo.toml`:
