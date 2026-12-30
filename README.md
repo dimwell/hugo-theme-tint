@@ -122,7 +122,7 @@ Put any of these in your site's `static/` folder and they'll be linked for you:
 ## Good to know
 
 - Images wider than 1200px are shrunk if they're stored beside a post. Images in `static/` are left alone.
-- The page title appears in the breadcrumb, not as a heading. Start your text with a `# Heading` if you want one.
+- The theme never adds a heading for you, so start your text with a `# Heading`. The breadcrumb ends with the page's title, except on posts, where it stops at the folder.
 - Code blocks are plain, with no syntax highlighting.
 - The colors need a browser from about mid-2024 or later. Older ones fall back to their default colors.
 

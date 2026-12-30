@@ -25,7 +25,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ if not .IsHome }}{{ .Title }} / {{ end }}{{ site.Title }}</title>
+  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }}{{ end }}</title>
   {{- if ne .Kind "404" }}{{ partial "meta.html" . }}{{ end }}
   <link rel="stylesheet" href="{{ "style.css" | relURL }}">
   {{- /* Icons: linked only if the site has them in static/. */}}
@@ -38,8 +38,9 @@
 </head>
 <body>
   <header>
-    {{- /* Breadcrumb: a link per ancestor, then this page's title. It is not
-           a heading: pages write their own h1 in their text. */}}
+    {{- /* Breadcrumb: a link per ancestor, then this page's title. Posts stop
+           at their folder. The title is not a heading: pages write their own
+           h1 in their text. */}}
     {{- if .IsHome }}
     <span>{{ site.Title }}</span>
     {{- else }}
@@ -48,7 +49,9 @@
       {{- range .Ancestors.Reverse }}{{ if not .IsHome }}
       / <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
       {{- end }}{{ end }}
+      {{- if not $post }}
       / <span aria-current="page">{{ .Title }}</span>
+      {{- end }}
     </nav>
     {{- end }}
     <hr>
