@@ -4,7 +4,8 @@
    or on a page; the value here is only a fallback.
    Each role keeps the primary's hue (h) and some of its colorfulness (c), but
    sets its own lightness, so text stays readable whatever the primary is.
-   light-dark(light value, dark value) follows the system setting. */
+   light-dark(light value, dark value) follows color-scheme: the system
+   setting, unless `color-scheme` in front matter says otherwise. */
 :root {
   color-scheme: light dark;
   --primary: goldenrod;
@@ -22,6 +23,9 @@
   /* Visited links: the primary, faded */
   --visited: light-dark(oklch(from var(--primary) .48 calc(min(c, .15) * .35) h), oklch(from var(--primary) .74 calc(min(c, .12) * .35) h));
 
+  /* Set it with `font-face` in front matter */
+  --font: Verdana;
+
   /* Size of post titles: smaller on phones */
   --title: clamp(1.25rem, 1rem + 2.5vw, 1.75rem);
 }
@@ -38,7 +42,7 @@ body {
   margin: 0 auto;
   max-width: 45em; /* about 91 characters per line in Verdana */
   padding: 1em;
-  font-family: Verdana, "Trebuchet MS", Tahoma, Arial, sans-serif;
+  font-family: var(--font), "Trebuchet MS", Tahoma, Arial, sans-serif;
   overflow-wrap: break-word;
 }
 

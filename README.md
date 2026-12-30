@@ -76,6 +76,8 @@ Everything except `title` is optional.
 | `description` | Text for search results and link previews. Defaults to the start of the page |
 | `image` | Picture for link previews: a file beside the page, or a path in `static/` such as `/share.png` |
 | `color` | Primary color for this page |
+| `color-scheme` | `light`, `dark` or `system` (the default, which follows the reader's device) |
+| `font-face` | Font for this page: any CSS font, or a list of them |
 | `subtitle` | Home page only: the site's default description. Not shown on the page |
 
 ## Color
@@ -95,6 +97,19 @@ cascade:
 Any page can override it with its own `color`. Any CSS color works, but **put quotes around hex colors**, because YAML treats `#` as the start of a comment.
 
 Only the hue and colorfulness of your color are used. The theme sets the lightness itself, so that text stays readable in both light and dark mode. Links use the primary, visited links a faded version of it, and hovered links its complement.
+
+## Color scheme and font
+
+`color-scheme` and `font-face` work like `color`: set them under `cascade` for the whole site, or on any page to override it.
+
+```yaml
+color-scheme: dark
+font-face: Georgia, serif
+```
+
+Use `color-scheme: system` on a page to undo a site-wide `light` or `dark`.
+
+Fonts have to be installed on the reader's device; the theme doesn't load any. If yours is missing, the theme's default sans-serif fonts are used, so end the list with `serif` or `monospace` if you want that instead. If a font name has quotes in it, **put quotes around the whole value**: `font-face: '"Courier New", monospace'`.
 
 ## Icons
 

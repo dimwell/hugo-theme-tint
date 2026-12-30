@@ -1,11 +1,27 @@
 <!DOCTYPE html>
 {{- /* A post is a page inside a section. */}}
 {{- $post := and .IsPage .Section }}
-{{- /* `color` in front matter overrides --primary from style.css. */}}
+{{- /* `color`, `color-scheme` and `font-face` in front matter override the
+       defaults in style.css. */}}
 {{- if and (isset .Params "color") (not .Params.color) }}
   {{- warnf "%s: color is empty. Hex colors need quotes: color: \"#1f6f5c\"" .Path }}
 {{- end }}
-<html lang="{{ site.Language.Locale | default "en" }}"{{ with .Params.color | default site.Home.Params.color }} style="{{ printf "--primary: %s" . | safeCSS }}"{{ end }}>
+{{- $styles := slice }}
+{{- with .Params.color | default site.Home.Params.color }}
+  {{- $styles = $styles | append (printf "--primary: %s" .) }}
+{{- end }}
+{{- with index .Params "color-scheme" | default (index site.Home.Params "color-scheme") }}
+  {{- $schemes := dict "light" "light" "dark" "dark" "system" "light dark" }}
+  {{- with index $schemes (string .) }}
+    {{- $styles = $styles | append (printf "color-scheme: %s" .) }}
+  {{- else }}
+    {{- warnf "%s: color-scheme is %q, but it must be light, dark or system" $.Path (string .) }}
+  {{- end }}
+{{- end }}
+{{- with index .Params "font-face" | default (index site.Home.Params "font-face") }}
+  {{- $styles = $styles | append (printf "--font: %s" .) }}
+{{- end }}
+<html lang="{{ site.Language.Locale | default "en" }}"{{ with $styles }} style="{{ delimit . "; " | safeCSS }}"{{ end }}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
